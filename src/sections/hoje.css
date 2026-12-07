@@ -43,3 +43,12 @@
   .pilar b { font-size: 22px; }
   .hoje__rotulo { font-size: 22px; }
 }
+.virais { background: var(--c2-fundo, var(--fundo)); }
+.virais .hoje__titulo { color: var(--titulo-cor); }
+.virais__lista .num b { font-size: clamp(34px, calc(52 * var(--su)), 52px); }
+.virais .pilar { grid-template-columns: 190px 1fr 110px; }
+.virais .pilar b, .virais__lista .num b { white-space: nowrap; }
+@media (max-width: 760px) {
+  .virais .pilar { grid-template-columns: 1fr 78px; }
+  .virais__lista .num b { font-size: 30px; }
+}
