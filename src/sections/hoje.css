@@ -1,0 +1,45 @@
+/* O perfil hoje: os números do print e os cinco erros, em adesivos chapados como os cards de Mudanças */
+.hoje { position: relative; z-index: 1; background: var(--fundo); color: var(--escuro); padding: calc(120 * var(--su)) var(--m) calc(110 * var(--su)); }
+.hoje__titulo { width: min(86%, 1100px); margin: 0 auto; color: var(--titulo-cor); }
+.hoje__titulo .linha { --fs: calc(min(86vw, 1100px) * 0.17); }
+.hoje__intro { max-width: 640px; margin: calc(26 * var(--su)) auto 0; text-align: center; font-size: clamp(18px, calc(24 * var(--su)), 24px); line-height: 1.25; font-weight: 500; }
+.hoje__numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1180px; margin: calc(56 * var(--su)) auto 0; }
+.num { border: 2.5px solid var(--escuro); border-radius: 22px; padding: 22px 20px 20px; box-shadow: 0 var(--degrau) 0 var(--escuro); display: grid; gap: 6px; }
+.num b { font-family: var(--titulo); font-weight: 400; font-size: clamp(38px, calc(58 * var(--su)), 58px); line-height: 0.9; }
+.num span { font-size: 15px; line-height: 1.25; font-weight: 500; }
+.num--1 { background: var(--c1-fundo); } .num--1 b { color: var(--c1-titulo); }
+.num--2 { background: var(--c2-fundo); } .num--2 b { color: var(--c2-titulo); }
+.num--3 { background: var(--c3-fundo); } .num--3 b { color: var(--c3-titulo); }
+.num--4 { background: var(--c4-fundo); } .num--4 b { color: var(--c4-titulo); }
+
+.hoje__pilares { max-width: 1180px; margin: 40px auto 0; background: var(--secao); color: var(--secao-texto); border-radius: 26px; padding: 30px 32px; display: grid; gap: 14px; }
+.hoje__rotulo { font-family: var(--titulo); font-size: 26px; color: var(--secao-titulo); }
+.pilar { display: grid; grid-template-columns: 170px 1fr 60px; align-items: center; gap: 14px; font-weight: 600; }
+.pilar i { display: block; height: 22px; width: calc(var(--v) * 100%); background: var(--secao-titulo); border-radius: 99px; }
+.pilar b { font-family: var(--titulo); font-weight: 400; font-size: 28px; text-align: right; }
+.hoje__nota { font-size: 16px; line-height: 1.35; opacity: 0.92; }
+
+.hoje__erros { list-style: none; counter-reset: erro; max-width: 1180px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.hoje__erros li { counter-increment: erro; background: var(--claro); border: 2.5px solid var(--escuro); border-radius: 22px; padding: 18px 16px; display: grid; align-content: start; gap: 8px; box-shadow: 0 var(--degrau) 0 var(--escuro); }
+.hoje__erros li::before { content: counter(erro); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--cta); color: var(--claro); font-family: var(--titulo); font-size: 22px; }
+.hoje__erros b { font-family: var(--titulo); font-weight: 400; font-size: 23px; line-height: 1; color: var(--titulo-cor); }
+.hoje__erros span { font-size: 15px; line-height: 1.3; }
+.hoje__fonte { max-width: 1180px; margin: 22px auto 0; font-size: 13px; opacity: 0.7; text-align: center; }
+
+@media (max-width: 980px) {
+  .hoje__numeros { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .hoje__erros { grid-template-columns: 1fr; }
+  .hoje__erros li { grid-template-columns: 38px 1fr; column-gap: 12px; }
+  .hoje__erros li::before { grid-row: span 2; }
+}
+@media (max-width: 760px) {
+  .hoje__titulo, .hoje__titulo .linha { width: 100%; }
+  .hoje__titulo .linha { --fs: calc(100vw * 0.15); }
+  .num { padding: 16px 14px; border-radius: 18px; }
+  .num span { font-size: 13px; }
+  .hoje__pilares { padding: 22px 18px; border-radius: 20px; }
+  .pilar { grid-template-columns: 1fr 48px; row-gap: 6px; }
+  .pilar span { grid-column: 1 / -1; }
+  .pilar b { font-size: 22px; }
+  .hoje__rotulo { font-size: 22px; }
+}
